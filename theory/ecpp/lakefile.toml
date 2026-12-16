@@ -1,0 +1,19 @@
+# Elliptic-curve primality certificates (Atkin–Morain ECPP), checked by the kernel.
+name = "theory_ecpp"
+defaultTargets = ["Ecpp", "EcppBinaryCurves"]
+
+[[require]]
+name = "theory_primefield"
+path = "../primefield"
+
+[[require]]
+name = "theory_ecgroup"
+path = "../ecgroup"
+
+[[lean_lib]]
+name = "Ecpp"
+
+# Primality certificates for the binary curves, one module per curve.
+[[lean_lib]]
+name = "EcppBinaryCurves"
+globs = ["EcppBinaryCurves", "EcppBinaryCurves.+"]

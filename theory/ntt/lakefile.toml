@@ -1,0 +1,16 @@
+# ML-KEM's NTT (FIPS 203 §4.3), and that NTT⁻¹ inverts it.
+name = "theory_ntt"
+defaultTargets = ["Ntt", "NttMlKem", "NttKpke"]
+
+[[require]]
+name = "theory_primefield"
+path = "../primefield"
+
+[[lean_lib]]
+name = "Ntt"
+
+[[lean_lib]]
+name = "NttMlKem"
+
+[[lean_lib]]
+name = "NttKpke"

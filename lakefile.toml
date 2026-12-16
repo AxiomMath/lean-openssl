@@ -1,0 +1,39 @@
+# The spec and TLS demo share this workspace.
+# The RSA-PSS proof has its own workspace in security-proofs/rsa-pss.
+name = "openssl_spec"
+
+[[require]]
+name = "theory_primefield"
+path = "theory/primefield"
+
+[[require]]
+name = "theory_ecgroup"
+path = "theory/ecgroup"
+
+[[require]]
+name = "theory_ntt"
+path = "theory/ntt"
+
+[[require]]
+name = "theory_gf2poly"
+path = "theory/gf2poly"
+
+[[require]]
+name = "theory_ecpp"
+path = "theory/ecpp"
+
+[[require]]
+name = "spec_framework"
+path = "spec-framework"
+
+[[require]]
+name = "axm_spec"
+path = "spec"
+
+[[require]]
+name = "spec_audit"
+path = "spec/audit"
+
+[[require]]
+name = "axm_tls_app"
+path = "tls-app"

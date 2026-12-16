@@ -1,0 +1,9 @@
+# Primes, Pocklington certificates and the prime field GF p.
+name = "theory_primefield"
+defaultTargets = ["PrimeField", "PrimeFieldCurves"]
+
+[[lean_lib]]
+name = "PrimeField"
+
+[[lean_lib]]
+name = "PrimeFieldCurves"

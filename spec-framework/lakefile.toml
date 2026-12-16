@@ -1,0 +1,17 @@
+# What an implementation of a spec is, and when it is verified, for any spec whose programs ask
+# the host only for random bytes and the time. spec/ uses it for the TLS 1.3 client.
+name = "spec_framework"
+defaultTargets = ["SpecFramework", "Audit"]
+leanOptions = { warningAsError = true }
+
+# HostComp.lean: computations that ask the host. Partial.lean: loops. Assumptions.lean: the runs
+# that a proof covers. Implementation.lean: Implementation, its run, and VerifiedImplementation.
+# ImplementationTheorems.lean: theorems on run.
+[[lean_lib]]
+name = "SpecFramework"
+roots = ["HostComp", "Partial", "Assumptions", "Implementation", "ImplementationTheorems"]
+
+# Audit.lean: the checks that a spec's modules and a verified implementation pass
+# (#assert_spec_module, #assert_implementation). A tool, not part of the spec.
+[[lean_lib]]
+name = "Audit"

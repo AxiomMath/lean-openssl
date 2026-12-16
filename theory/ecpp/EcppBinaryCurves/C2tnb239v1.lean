@@ -1,0 +1,56 @@
+module
+
+public import Ecpp
+
+@[expose] public section
+
+/-! # `c2tnb239v1`'s group order is prime
+
+The certificate has 3 ECPP steps (`IsPrime.of_ecpp`) from `n` down to a 60-bit prime,
+whose primality follows from Pocklington's criterion. -/
+
+namespace Spec.Ecpp
+
+open Spec.PrimeField
+
+theorem c2tnb239v1_step0 :
+    ecppCheck 220855883097298041197912187592864814557886993776713230936715041207411783
+      192570056233853369694554902404024744843642847813
+      37883208531786191360914027358314843535283426457903722226745133862365163
+      50331523336241505288561482086540381063864967674569330457536714621668219
+      162411337133201434373467598788359310576827372184528389323855016351971634 = true := by
+  decide +kernel
+
+theorem c2tnb239v1_step1 :
+    ecppCheck 192570056233853369694554902404024744843642847813
+      416106278764548816931379719
+      0
+      120250518518505958359738157609479490424768210762
+      182345136226869477044102212449647092137646966509 = true := by
+  decide +kernel
+
+theorem c2tnb239v1_step2 :
+    ecppCheck 416106278764548816931379719
+      760104708962419657
+      0
+      31620297365286144232341577
+      65772814689357631870164112 = true := by
+  decide +kernel
+
+/-- `c2tnb239v1`'s group order `n` is prime. -/
+theorem c2tnb239v1_n_prime : IsPrime 0x2000000000000000000000000000000F4D42FFE1492A4993F1CAD666E447 := by
+  have h787 := IsPrime.of_trial 787 (by decide +kernel)
+  have h569 := IsPrime.of_trial 569 (by decide +kernel)
+  have h389588611 := IsPrime.of_pocklington_powMod 389588611 [(787, 2), (569, 2)]
+    (by simp [h787, h569]) (by decide +kernel)
+  have h479864083940921 := IsPrime.of_pocklington_powMod 479864083940921 [(389588611, 2)]
+    (by simp [h389588611]) (by decide +kernel)
+  have h959728167881843 := IsPrime.of_pocklington_powMod 959728167881843 [(479864083940921, 2)]
+    (by simp [h479864083940921]) (by decide +kernel)
+  have h760104708962419657 := IsPrime.of_pocklington_powMod 760104708962419657 [(959728167881843, 2)]
+    (by simp [h959728167881843]) (by decide +kernel)
+  have h416106278764548816931379719 := IsPrime.of_ecpp _ _ _ _ _ h760104708962419657 c2tnb239v1_step2
+  have h192570056233853369694554902404024744843642847813 := IsPrime.of_ecpp _ _ _ _ _ h416106278764548816931379719 c2tnb239v1_step1
+  exact IsPrime.of_ecpp _ _ _ _ _ h192570056233853369694554902404024744843642847813 c2tnb239v1_step0
+
+end Spec.Ecpp

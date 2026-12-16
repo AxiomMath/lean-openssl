@@ -1,0 +1,28 @@
+# The TLS client spec as an HTTPS demo, with its reference and socket libraries.
+name = "axm_tls_app"
+defaultTargets = ["TlsReference", "TlsLib", "tls-app"]
+
+[[require]]
+name = "axm_spec"
+path = "../spec"
+
+[[require]]
+name = "spec_audit"
+path = "../spec/audit"
+
+[[require]]
+name = "lean4-base64"
+git = "https://github.com/predictable-machines/lean4-base64"
+rev = "v0.1.2"
+
+[[lean_lib]]
+name = "TlsReference"
+globs = ["TlsReference", "TlsReference.+"]
+
+[[lean_lib]]
+name = "TlsLib"
+globs = ["TlsLib.+"]
+
+[[lean_exe]]
+name = "tls-app"
+root = "Main"

@@ -1,0 +1,10 @@
+# #assert_spec_module on every spec module (SpecChecks), with spec-framework's Audit.
+name = "spec_audit"
+defaultTargets = ["SpecChecks"]
+
+[[lean_lib]]
+name = "SpecChecks"
+
+[[require]]
+name = "axm_spec"
+path = ".."

@@ -1,0 +1,42 @@
+# The group laws of elliptic curves over any field: Weierstrass, twisted Edwards and the
+# Montgomery ladder.
+name = "theory_ecgroup"
+defaultTargets = ["EcGroupWeierstrass", "EcGroupEdwards", "EcGroupEdwardsU", "EcGroupMont",
+  "EcGroupDoubleAndAdd", "EcGroupBinary", "EcGroupOrder",
+  "EcGroupBinaryCount", "EcGroupOrder2", "EcGroupCoset", "EcGroupTrace"]
+
+[[lean_lib]]
+name = "EcGroupWeierstrass"
+
+[[lean_lib]]
+name = "EcGroupEdwards"
+
+[[lean_lib]]
+name = "EcGroupEdwardsU"
+
+[[lean_lib]]
+name = "EcGroupMont"
+
+[[lean_lib]]
+name = "EcGroupDoubleAndAdd"
+
+[[lean_lib]]
+name = "EcGroupBinary"
+
+[[lean_lib]]
+name = "EcGroupOrder"
+
+[[lean_lib]]
+name = "EcGroupBinaryCount"
+
+[[lean_lib]]
+name = "EcGroupOrder2"
+
+[[lean_lib]]
+name = "EcGroupCoset"
+
+[[lean_lib]]
+name = "EcGroupTrace"
+
+[[lean_lib]]
+name = "EcGroupBinaryHalve"

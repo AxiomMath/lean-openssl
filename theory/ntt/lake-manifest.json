@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "theory_primefield",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../primefield",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "theory_ntt",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

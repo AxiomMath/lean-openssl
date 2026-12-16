@@ -1,0 +1,19 @@
+name = "axm_rsapss"
+defaultTargets = ["RsaPss"]
+
+[[require]]
+name = "VCVio"
+git = "https://github.com/Verified-zkEVM/VCVio"
+rev = "v4.35.0"
+
+[[require]]
+name = "axm_machine"
+path = "../machine"
+
+[[require]]
+name = "axm_spec"
+path = "../../spec"
+
+[[lean_lib]]
+name = "RsaPss"
+globs = ["RsaPss", "RsaPss.Proofs.Checks"]

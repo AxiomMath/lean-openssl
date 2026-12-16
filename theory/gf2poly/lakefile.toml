@@ -1,0 +1,12 @@
+# Binary polynomials as natural numbers, GF(2^m), and Rabin's irreducibility test.
+name = "theory_gf2poly"
+defaultTargets = ["Gf2Poly", "Gf2PolyCurves"]
+
+[[lean_lib]]
+name = "Gf2Poly"
+globs = ["Gf2Poly", "Gf2Poly.+"]
+
+
+[[lean_lib]]
+name = "Gf2PolyCurves"
+globs = ["Gf2PolyCurves", "Gf2PolyCurves.+"]
