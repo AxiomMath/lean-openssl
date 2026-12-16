@@ -6,7 +6,7 @@
 
 ```sh
 make tls-app
-tls-app/.lake/build/bin/tls-app example.com
+tls-app/.lake/build/bin/tls-app axiommath.ai
 ```
 
 The default CA bundles are `/etc/ssl/certs/ca-certificates.crt` and `/etc/ssl/cert.pem`. If your system bundle is out of date, set `SSL_CERT_FILE` to a current PEM bundle. For a test server, use its CA's bundle and the hostname on its certificate.

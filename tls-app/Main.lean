@@ -35,7 +35,7 @@ def getStatusLine (host : String) : Async String := do
   return statusLine (← connection.readUntilClosed)
 
 def main (args : List String) : IO Unit := do
-  try IO.println (← (getStatusLine (args.headD "example.com")).block)
+  try IO.println (← (getStatusLine (args.headD "axiommath.ai")).block)
   catch error =>
     IO.eprintln error
     IO.Process.exit 1

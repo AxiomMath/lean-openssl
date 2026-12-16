@@ -11,5 +11,5 @@ With [elan](https://github.com/leanprover/elan) installed:
 ```sh
 make check    # fetch the Mathlib cache, build, and run the audits
 make tls-app  # build just the HTTPS example
-tls-app/.lake/build/bin/tls-app example.com
+tls-app/.lake/build/bin/tls-app axiommath.ai
 ```

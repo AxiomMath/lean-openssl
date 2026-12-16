@@ -30,6 +30,8 @@ def openSocket (host : String) (port : UInt16) : Async TCP.Socket.Client := do
 structure Connection where
   /-- A call of the implementation, on its state. -/
   call : Call → IO Result
+  /-- Read the implementation's events on demand to diagnose handshake failures. -/
+  events : IO (List Event)
   socket : TCP.Socket.Client
 
 def Connection.create {address : Vector UInt8 4} (verified : VerifiedImplementation address)
@@ -43,7 +45,7 @@ def Connection.create {address : Vector UInt8 4} (verified : VerifiedImplementat
       | throw (IO.userError "the implementation loops")
     state.set st
     return result
-  return { call, socket }
+  return { call, events := impl.extractEvents <$> state.get, socket }
 
 def Connection.sendOutput (connection : Connection) : Async Unit := do
   repeat
@@ -70,7 +72,12 @@ partial def Connection.callUntilDone (connection : Connection) (call : Call) : A
 
 def Connection.connect (connection : Connection) : Async Unit := do
   unless (← connection.callUntilDone .connect) == .ret 1 do
-    throw (IO.userError "the handshake failed")
+    let some (.failed (some alert)) := (← connection.events).getLast?
+      | throw (IO.userError "TLS handshake failed without a client alert")
+    if alert == Spec.Tlsext.AlertDescription.unknown_ca then
+      throw (IO.userError (s!"TLS handshake failed (unknown_ca, alert {alert}). " ++
+        "Check the certificate chain or set SSL_CERT_FILE to a trusted CA bundle."))
+    throw (IO.userError s!"TLS handshake failed (client alert {alert})")
 
 def Connection.write (connection : Connection) (data : List UInt8) : Async Unit :=
   discard <| connection.callUntilDone (.writeEx data)
