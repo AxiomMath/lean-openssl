@@ -4,6 +4,8 @@ Here, we prove that [`Spec.RsaVerify.pssVerify`](../../spec/signature/rsaverify/
 
 The verification algorithm comes from our OpenSSL model and includes [deviations from the RFC](../../spec/signature/rsaverify/RsaVerify.lean#L198). So we show that security holds despite these deviations.
 
+Our proof builds on [VCVio](https://github.com/Verified-zkEVM/VCVio), a Lean library for reasoning about cryptographic games [VCVio].
+
 ## The statement
 
 Informally, the main statement is: in the random-oracle model, for any efficient adversary $\mathcal{A}$ that wins the EUF-CMA (existential unforgeability under chosen-message attack) game, there exists an efficient adversary $\mathcal{B}$ that breaks the RSA assumption [RSA78] with almost the same probability.
@@ -37,6 +39,7 @@ All comments and documents in this directory cite these sources by their key, fo
 - **[Jonsson]** Jakob Jonsson, *Security Proofs for the RSA-PSS Signature Scheme and Its Variants*, Cryptology ePrint Archive, Report 2001/053, 2001. https://eprint.iacr.org/2001/053
 - **[RFC 8017]** Kathleen Moriarty, Burt Kaliski, Jakob Jonsson and Andreas Rusch, *PKCS #1: RSA Cryptography Specifications Version 2.2*, RFC 8017, 2016. https://www.rfc-editor.org/rfc/rfc8017
 - **[RSA78]** Ronald L. Rivest, Adi Shamir and Leonard Adleman, *A Method for Obtaining Digital Signatures and Public-Key Cryptosystems*, Communications of the ACM 21(2), 1978. https://doi.org/10.1145/359340.359342
+- **[VCVio]** Devon Tuma, Quang Dao, James Waters, Alexander Hicks and Nicholas Hopper, *VCVio: Verified Cryptography in Lean via Oracle Effects and Handlers*, Cryptology ePrint Archive, Report 2026/899, 2026. https://eprint.iacr.org/2026/899
 
 AI agents wrote the proof and had access to the sources above.
 
